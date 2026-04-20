@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Alwan Shop</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #0a0c14 0%, #10131f 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+      padding: 1.5rem;
+    }
+
+    .shop-card {
+      max-width: 620px;
+      width: 100%;
+      background: rgba(18, 22, 35, 0.9);
+      backdrop-filter: blur(2px);
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(88, 130, 255, 0.15);
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+
+    .shop-card:hover {
+      transform: scale(1.01);
+    }
+
+    /* header */
+    .brand-header {
+      background: linear-gradient(135deg, #12172e 0%, #070b17 100%);
+      padding: 1.5rem 1.8rem;
+      border-bottom: 1px solid rgba(72, 187, 255, 0.3);
+      position: relative;
+    }
+
+    .brand-header::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, #3b82f6, #a855f7, #3b82f6);
+      opacity: 0.7;
+    }
+
+    .title-star {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    h1 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 2rem;
+      background: linear-gradient(120deg, #FFFFFF, #b4d0ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h1 i {
+      background: none;
+      -webkit-background-clip: unset;
+      color: #facc15;
+      font-size: 1.8rem;
+    }
+
+    .wa-badge {
+      background: #1f2a3a;
+      padding: 0.4rem 1rem;
+      border-radius: 60px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #cbd5e6;
+      border: 1px solid #2d3a4e;
+    }
+
+    .wa-badge i {
+      color: #25D366;
+      font-size: 1rem;
+    }
+
+    .fast-response {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: #9aa9c1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .fast-response i {
+      font-size: 0.7rem;
+      color: #10b981;
+    }
+
+    /* ID SECTION - bisa di klik dan edit */
+    .id-section {
+      background: #0c0f1a;
+      margin: 1.2rem 1.5rem;
+      padding: 1rem 1.4rem;
+      border-radius: 1.8rem;
+      border: 1px solid #282e42;
+      box-shadow: 0 6px 12px -8px rgba(0,0,0,0.4);
+    }
+
+    .id-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .label-id {
+      font-weight: 600;
+      color: #9aaecf;
+      letter-spacing: 0.3px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .id-input-wrapper {
+      flex: 2;
+      min-width: 160px;
+    }
+
+    .id-input {
+      width: 100%;
+      background: #05070e;
+      border: 1px solid #2f3a5c;
+      padding: 10px 16px;
+      border-radius: 60px;
+      font-family: monospace;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #f0f3ff;
+      letter-spacing: 0.3px;
+      transition: all 0.2s;
+      outline: none;
+    }
+
+    .id-input:focus {
+      border-color: #4b7eff;
+      box-shadow: 0 0 0 2px rgba(75,126,255,0.3);
+    }
+
+    .game-name {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #cbd5e6;
+      font-size: 0.9rem;
+      border-top: 1px dashed #262e44;
+      padding-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .game-name i {
+      color: #f97316;
+    }
+
+    .game-input {
+      background: #05070e;
+      border: 1px solid #2f3a5c;
+      padding: 6px 12px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      color: #e2e8ff;
+      outline: none;
+      width: auto;
+      flex: 1;
+      min-width: 130px;
+    }
+
+    .game-input:focus {
+      border-color: #4b7eff;
+    }
+
+    /* diamond grid */
+    .diamond-section {
+      padding: 0 1.5rem 1.2rem 1.5rem;
+    }
+
+    .section-subtitle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 1.2rem;
+      font-weight: 600;
+      color: #e2e8ff;
+      letter-spacing: -0.2px;
+    }
+
+    .section-subtitle i {
+      font-size: 1.2rem;
+      color: #facc15;
+    }
+
+    .diamond-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .diamond-item {
+      background: linear-gradient(105deg, #11151f 0%, #0e121d 100%);
+      border-radius: 1.5rem;
+      border: 1px solid #262e44;
+      transition: all 0.2s;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.7rem 1.2rem 0.7rem 1rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .diamond-item:hover {
+      border-color: #4b7eff;
+      background: #121725;
+      transform: translateX(4px);
+      box-shadow: 0 8px 18px -8px rgba(59,130,246,0.3);
+    }
+
+    .diamond-info {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .diamond-nominal {
+      font-weight: 800;
+      font-size: 1.45rem;
+      font-family: 'Poppins', sans-serif;
+      color: #ffffff;
+      background: #1e243b;
+      padding: 4px 12px;
+      border-radius: 40px;
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+    }
+
+    .bonus-badge {
+      background: linear-gradient(125deg, #2b2440, #1c1930);
+      padding: 4px 12px;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #fbbf24;
+      border: 1px solid #ffd96640;
+    }
+
+    .bonus-badge i {
+      font-size: 0.7rem;
+      margin-right: 4px;
+    }
+
+    .price {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #eef5ff;
+      background: #00000030;
+      padding: 5px 12px;
+      border-radius: 2rem;
+      font-family: monospace;
+    }
+
+    .diamond-item.selected {
+      border: 1.5px solid #facc15;
+      background: #181e30;
+      box-shadow: 0 0 0 2px rgba(250,204,21,0.2);
+    }
+
+    /* order button */
+    .order-cta {
+      margin: 0.5rem 1.5rem 1.5rem 1.5rem;
+      background: linear-gradient(95deg, #0f1422, #080b14);
+      border-radius: 2rem;
+      padding: 0.2rem;
+    }
+
+    .whatsapp-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: #25D366;
+      width: 100%;
+      padding: 1rem;
+      border-radius: 2rem;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #0a1c0a;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+      box-shadow: 0 8px 18px -6px #25d36630;
+    }
+
+    .whatsapp-button i {
+      font-size: 1.5rem;
+      color: #075e54;
+    }
+
+    .whatsapp-button:hover {
+      background: #20bd59;
+      transform: scale(0.98);
+      gap: 18px;
+    }
+
+    .footer-note {
+      text-align: center;
+      padding: 0 1rem 1.4rem 1rem;
+      font-size: 0.7rem;
+      color: #5a6e8f;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    @media (max-width: 500px) {
+      .diamond-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .price {
+        align-self: flex-end;
+      }
+      .id-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .id-input-wrapper {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="shop-card">
+  <div class="brand-header">
+    <div class="title-star">
+      <h1><i class="fas fa-crown"></i> Alwan
+      <span style="font-weight:600;">SHOP</span></h1>
+      <div class="wa-badge">
+        <i class="fab fa-whatsapp"></i> 24/7 Response
+      </div>
+    </div>
+    <div class="fast-response">
+      <i class="fas fa-bolt"></i> Fast Response · Via WhatsApp Only
+      <i class="fas fa-check-circle" style="margin-left: auto; opacity:0.8;"></i>
+    </div>
+  </div>
+
+  <!-- ID SECTION - editable / bisa diklik dan diubah -->
+  <div class="id-section">
+    <div class="id-row">
+      <div class="label-id">
+        <i class="fas fa-id-card"></i> ID GAME / USER ID
+      </div>
+      <div class="id-input-wrapper">
+        <input type="text" class="id-input" id="userIdInput" value="Masukin id lu" placeholder="Masukkan ID Game">
+      </div>
+    </div>
+    <div class="game-name">
+      <i class="fas fa-gamepad"></i>
+      <span>NAMA GAME (OPSIONAL):</span>
+      <input type="text" class="game-input" id="gameNameInput" value="Mobile Legends" placeholder="Nama Game">
+      <i class="fas fa-edit" style="opacity:0.5; font-size:0.7rem;"></i>
+    </div>
+    <div style="font-size: 0.7rem; color:#6c7ea2; margin-top: 10px;">
+      <i class="fas fa-pen-alt"></i> Klik kolom di atas untuk mengedit ID / nama game
+    </div>
+  </div>
+
+  <!-- Diamond list -->
+  <div class="diamond-section">
+    <div class="section-subtitle">
+      <i class="fas fa-gem"></i> 
+      <span>PILIH NOMINAL DIAMOND + BONUS</span>
+    </div>
+    <div class="diamond-grid" id="diamondGrid">
+      <!-- akan di generate javascript -->
+    </div>
+  </div>
+
+  <!-- Tombol WhatsApp -->
+  <div class="order-cta">
+    <button class="whatsapp-button" id="orderNowBtn">
+      <i class="fab fa-whatsapp"></i> PESAN VIA WHATSAPP
+      <i class="fas fa-arrow-right"></i>
+    </button>
+  </div>
+  <div class="footer-note">
+    <span><i class="fas fa-shield-alt"></i> Transaksi aman</span>
+    <span><i class="fas fa-tachometer-alt"></i> Fast response</span>
+    <span><i class="fas fa-database"></i> Instant topup</span>
+  </div>
+</div>
+
+<script>
+  // Data produk: 50,100,250,500 + bonus
+  const diamondPackages = [
+    { diamonds: 50, price: 15000, bonus: 5, priceFormatted: "Rp 15.000" },
+    { diamonds: 100, price: 28000, bonus: 5, priceFormatted: "Rp 28.000" },
+    { diamonds: 250, price: 68000, bonus: 15, priceFormatted: "Rp 68.000" },
+    { diamonds: 500, price: 135000, bonus: 30, priceFormatted: "Rp 135.000" }
+  ];
+
+  let selectedPackage = null;      // paket yang dipilih
+  let selectedDiamondValue = 50;   // default 50
+
+  // Ambil elemen input
+  const userIdInput = document.getElementById('userIdInput');
+  const gameNameInput = document.getElementById('gameNameInput');
+  const diamondGrid = document.getElementById('diamondGrid');
+
+  // Render daftar diamond
+  function renderPackages() {
+    diamondGrid.innerHTML = '';
+    diamondPackages.forEach((pkg) => {
+      const itemDiv = document.createElement('div');
+      itemDiv.className = 'diamond-item';
+      // Jika paket ini adalah paket yang dipilih, tambahkan class selected
+      if (selectedPackage && selectedPackage.diamonds === pkg.diamonds) {
+        itemDiv.classList.add('selected');
+      }
+      
+      itemDiv.innerHTML = `
+        <div class="diamond-info">
+          <div class="diamond-nominal">${pkg.diamonds}</div>
+          <div class="bonus-badge"><i class="fas fa-gift"></i> +${pkg.bonus} Bonus</div>
+        </div>
+        <div class="price">${pkg.priceFormatted} <span></span></div>
+      `;
+      
+      // Event click untuk memilih nominal
+      itemDiv.addEventListener('click', (e) => {
+        e.stopPropagation();
+        // Hapus class selected dari semua item
+        document.querySelectorAll('.diamond-item').forEach(el => el.classList.remove('selected'));
+        itemDiv.classList.add('selected');
+        selectedPackage = { ...pkg };
+        selectedDiamondValue = pkg.diamonds;
+      });
+      
+      diamondGrid.appendChild(itemDiv);
+    });
+  }
+
+  // Set default pilihan (50 diamond)
+  function setDefaultSelection() {
+    if (!selectedPackage && diamondPackages.length > 0) {
+      selectedPackage = { ...diamondPackages[0] };
+      selectedDiamondValue = diamondPackages[0].diamonds;
+      const items = document.querySelectorAll('.diamond-item');
+      if (items[0]) items[0].classList.add('selected');
+    } else if (selectedPackage) {
+      // sync visual jika sudah ada pilihan
+      const items = document.querySelectorAll('.diamond-item');
+      items.forEach((item, idx) => {
+        const pkg = diamondPackages[idx];
+        if (pkg.diamonds === selectedPackage.diamonds) {
+          item.classList.add('selected');
+        } else {
+          item.classList.remove('selected');
+        }
+      });
+    }
+  }
+
+  // Generate message whatsapp dengan data terbaru dari input (bisa diedit)
+  function generateWhatsAppMessage() {
+    let userId = userIdInput.value.trim();
+    if (userId === "") {
+      userId = "TIDAK DIISI";
+    }
+    let gameName = gameNameInput.value.trim();
+    if (gameName === "") {
+      gameName = "Mobile Legends";
+    }
+    
+    if (!selectedPackage) {
+      return `Halo StarVault Shop, saya ingin order diamond.%0AID Game: ${userId}%0AGame: ${gameName}%0ANominal: Belum dipilih, mohon bantuan.`;
+    }
+    
+    const nominal = selectedPackage.diamonds;
+    const bonus = selectedPackage.bonus;
+    const harga = selectedPackage.priceFormatted;
+    
+    const message = `Halo StarVault Shop! ✨%0A%0A🆔 ID GAME: ${userId}%0A🎮 Game: ${gameName}%0A💎 Nominal Diamond: ${nominal} (Bonus +${bonus})%0A💰 Harga: ${harga}%0A%0A📌 Siap transfer, mohon diproses. Terima kasih! ⚡`;
+    return message;
+  }
+
+  // Buka WhatsApp
+  function openWhatsApp() {
+    if (!selectedPackage) {
+      alert("Silakan pilih nominal diamond terlebih dahulu!");
+      return;
+    }
+    // Cek apakah ID game diisi
+    if (userIdInput.value.trim() === "") {
+      const confirmEmpty = confirm("ID Game masih kosong. Lanjutkan tanpa ID?");
+      if (!confirmEmpty) return;
+    }
+    
+    // Nomor whatsapp merchant (bisa diganti dengan nomor asli)
+    const phoneNumber = "6285712345678";  // Ganti dengan nomor resmi shop
+    const message = generateWhatsAppMessage();
+    const waUrl = `https://wa.me/${phoneNumber}?text=${message}`;
+    window.open(waUrl, '_blank');
+  }
+
+  // inisialisasi
+  renderPackages();
+  setDefaultSelection();
+  
+  // Event listener untuk tombol order
+  const orderBtn = document.getElementById('orderNowBtn');
+  if (orderBtn) {
+    orderBtn.addEventListener('click', openWhatsApp);
+  }
+  
+  // Optional: menambahkan efek perubahan jika input diketik (tidak wajib, hanya UX)
+  // Tidak mengganggu fungsi utama
+  
+  // Menambahkan sedikit tooltip / interaksi
+  const style = document.createElement('style');
+  style.textContent = `
+    .diamond-item {
+      transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+    .diamond-item:active {
+      transform: scale(0.98);
+    }
+    input, .id-input, .game-input {
+      transition: all 0.2s;
+    }
+  `;
+  document.head.appendChild(style);
+  
+  // Juga tambahkan agar user bisa klik pada label ID untuk memudahkan
+  const labelId = document.querySelector('.label-id');
+  if (labelId) {
+    labelId.style.cursor = 'pointer';
+    labelId.addEventListener('click', () => {
+      userIdInput.focus();
+    });
+  }
+</script>
+</body>
+</html>
